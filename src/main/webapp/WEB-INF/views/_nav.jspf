@@ -14,7 +14,7 @@
     <a href="${pageContext.request.contextPath}/crud/clientes"><span class="nav-icon">♙</span> Clientes</a>
     <a href="${pageContext.request.contextPath}/reportes"><span class="nav-icon">▥</span> Informes</a>
     <c:if test="${role == 'administrador'}">
-      <a href="${pageContext.request.contextPath}/admin/sugerencias"><span class="nav-icon">💬</span> Comentarios</a>
+      <a href="${pageContext.request.contextPath}/admin/sugerencias" class="${resource == 'comentarios' ? 'active' : ''}"><span class="nav-icon">💬</span> Comentarios</a>
     </c:if>
     <a href="${pageContext.request.contextPath}/cuentas" class="${resource == 'empleados' ? 'active' : ''}"><span class="nav-icon">⚙</span> Cuentas</a>
   </div>

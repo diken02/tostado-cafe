@@ -131,6 +131,11 @@ table { width: 100%; border-collapse: collapse; background: var(--blanco); }
 th, td { border-bottom: 1px solid #f1e8d8; padding: 13px 12px; text-align: left; font-size: 13px; }
 th { background: #fff8e9; color: #9b6540; text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
 tbody tr:hover { background: #fffaf3; }
+.feedback-table { table-layout: fixed; }
+.feedback-table th:first-child { width: 20%; }
+.feedback-table th:nth-child(2) { width: 23%; }
+.feedback-table td { vertical-align: top; overflow-wrap: anywhere; }
+.feedback-message { white-space: pre-wrap; }
 
 .crud-form { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 12px; }
 .field { display: flex; flex-direction: column; gap: 6px; }

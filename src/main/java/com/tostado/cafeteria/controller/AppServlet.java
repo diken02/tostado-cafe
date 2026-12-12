@@ -1,7 +1,6 @@
 package com.tostado.cafeteria.controller;
 
-import com.tostado.cafeteria.config.Passwords;
-import com.tostado.cafeteria.repository.CrudRepository;
+import com.tostado.cafeteria.service.CrudService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
@@ -27,7 +26,7 @@ public class AppServlet extends HttpServlet {
     private static final String ACCOUNTS_PATH = "/cuentas";
 
     /** Acceso a datos genérico para los recursos CRUD. */
-    private final CrudRepository repository = new CrudRepository();
+    private final CrudService service = new CrudService();
 
     /**
      * Muestra la vista correspondiente a la ruta solicitada.
@@ -43,19 +42,19 @@ public class AppServlet extends HttpServlet {
         String path = req.getServletPath();
         try {
             if ("/dashboard".equals(path) || "/admin".equals(path)) {
-                req.setAttribute("dashboard", repository.dashboard());
+                req.setAttribute("dashboard", service.dashboard());
                 forward(req, res, "dashboard.jsp");
             } else if ("/reportes".equals(path)) {
-                req.setAttribute("dashboard", repository.dashboard());
+                req.setAttribute("dashboard", service.dashboard());
                 forward(req, res, "reportes.jsp");
             } else if (isCrudPath(path)) {
                 String resource = resourceFor(req);
                 req.setAttribute("resource", resource);
-                req.setAttribute("rows", repository.list(resource));
+                req.setAttribute("rows", service.list(resource));
                 // En cuentas, el parámetro "edit" precarga el empleado a modificar.
                 if (ACCOUNTS_PATH.equals(path) && req.getParameter("edit") != null) {
                     req.setAttribute("editRow",
-                            repository.find("empleados", Long.parseLong(req.getParameter("edit"))));
+                            service.find("empleados", Long.parseLong(req.getParameter("edit"))));
                 }
                 forward(req, res, viewFor(path));
             } else {
@@ -92,14 +91,10 @@ public class AppServlet extends HttpServlet {
                 values.put(k, v[0]);
             }
         });
-        // Las contraseñas nunca se guardan en texto plano.
-        if ("empleados".equals(resource) && values.containsKey("contrasena_hash")) {
-            values.put("contrasena_hash", Passwords.hash(values.get("contrasena_hash")));
-        }
         try {
             String rawId = req.getParameter("id");
             Long id = rawId == null || rawId.isBlank() ? null : Long.valueOf(rawId);
-            repository.save(resource, values, id);
+            service.save(resource, values, id);
             res.sendRedirect(req.getContextPath() + redirectFor(req, resource)
                     + "?success=Datos guardados");
         } catch (Exception e) {
@@ -121,7 +116,7 @@ public class AppServlet extends HttpServlet {
         try {
             String resource = resourceFor(req);
             long id = Long.parseLong(req.getParameter("id"));
-            repository.delete(resource, id);
+            service.delete(resource, id);
             res.sendRedirect(req.getContextPath() + redirectFor(req, resource)
                     + "?success=Registro eliminado");
         } catch (Exception e) {

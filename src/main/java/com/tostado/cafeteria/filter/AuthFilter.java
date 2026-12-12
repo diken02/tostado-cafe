@@ -11,12 +11,12 @@ import java.util.Set;
  * restringe las rutas de administración al rol "administrador".
  */
 @WebFilter(urlPatterns = {"/dashboard", "/crud/*", "/admin/*", "/pos", "/reportes",
-        "/mesas", "/pedidos"})
+        "/mesas", "/pedidos", "/cuentas"})
 public class AuthFilter implements Filter {
 
     /** Rutas reservadas para administradores. */
     private static final Set<String> ADMIN = Set.of("/admin/empleados", "/admin/productos",
-            "/admin/proveedores", "/admin/insumos", "/admin/sugerencias");
+            "/admin/proveedores", "/admin/insumos", "/admin/sugerencias", "/cuentas");
 
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)
